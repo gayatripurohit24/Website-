@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reservation | Marwad Rasoi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="resrvation.css">
+</head>
+<script>
+
+document
+.getElementById("reservationForm")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    document
+    .getElementById("successMessage")
+    .style.display = "block";
+
+    this.reset();
+});
+
+</script>
+<body>
+
+<header>
+<h1>RESERVE A TABLE</h1>
+<div class="line"></div>
+</header>
+<div class="container">
+    <div id="successMessage">
+    ✅ Table Reserved Successfully!
+
+    <br><br>
+
+    Thank you for choosing Marwad Rasoi.
+    We look forward to serving you.
+</div>
+<form id="reservationForm">
+<label>Name</label>
+<input type="text" placeholder="Enter your name">
+<label for="phone">Phone Number</label>
+
+<input
+type="tel"
+id="phone"
+name="phone"
+placeholder="Enter 10-digit mobile number"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+<label>Date</label>
+<input type="date">
+<label>Time</label>
+<input type="time">
+<label>Guests</label>
+<input type="number" min="1" max="20" placeholder="Number of guests">
+<button type="submit">
+Reserve Now
+</button>
+</form>
+</div>
+
+<footer>
+<h3>MARWAD RASOI</h3>
+<p>Royal Taste of Rajasthan</p>
+<p>© 2026 Marwad Rasoi</p>
+</footer>
+</body>
+</html>

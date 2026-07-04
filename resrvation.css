@@ -1,0 +1,175 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f4ece1;
+    font-family:'EB Garamond',serif;
+    color:#5a3410;
+}
+
+header{
+    text-align:center;
+    padding:40px 0;
+}
+
+header h1{
+    font-family:'Cinzel',serif;
+    color:#924d14;
+    font-size:42px;
+}
+
+.line{
+    width:120px;
+    height:3px;
+    background:#c9a66b;
+    margin:15px auto;
+}
+
+.container{
+    width:40%;
+    margin:20px auto 60px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-size:24px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #c9a66b;
+    border-radius:8px;
+    font-size:18px;
+    font-family:'EB Garamond',serif;
+}
+
+button{
+    width:100%;
+    margin-top:35px;
+    padding:15px;
+    background:#924d14;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#c9a66b;
+    color:#924d14;
+}
+
+
+footer{
+text-align:center;
+padding:25px;
+background:#924d14;
+color:white;
+}
+
+
+footer h3{
+font-family:'Cinzel',serif;
+margin-bottom:10px;
+}
+
+@media(max-width:900px){
+.container{
+width:90%;
+padding:30px;
+}
+}
+
+#successMessage{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    text-align:center;
+    background:#eaf7ea;
+    color:#2e7d32;
+    border:2px solid #2e7d32;
+    border-radius:10px;
+    font-size:20px;
+}
+
+/* Better responsiveness */
+
+@media screen and (max-width:900px){
+
+    .container{
+        width:90%;
+        padding:30px;
+    }
+
+    header h1{
+        font-size:32px;
+    }
+
+    label{
+        font-size:20px;
+    }
+
+    input{
+        font-size:16px;
+    }
+
+    button{
+        font-size:18px;
+    }
+}
+
+@media screen and (max-width:600px){
+
+    header{
+        padding:25px 10px;
+    }
+
+    header h1{
+        font-size:26px;
+    }
+
+    .line{
+        width:80px;
+    }
+
+    .container{
+        width:95%;
+        padding:20px;
+    }
+
+    label{
+        font-size:18px;
+    }
+
+    input{
+        padding:10px;
+        font-size:15px;
+    }
+
+    button{
+        font-size:16px;
+        padding:12px;
+    }
+
+    footer h3{
+        font-size:20px;
+    }
+
+    footer p{
+        font-size:14px;
+    }
+}

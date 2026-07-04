@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+ <link rel="stylesheet" href="menu.css">
+</head>
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(itemName, price){
+
+    cart.push({
+        name:itemName,
+        price:price
+    });
+
+    total += price;
+
+    let cartList =
+    document.getElementById("cart-items");
+
+    let item =
+    document.createElement("li");
+
+    item.innerHTML =
+    `${itemName} - ₹${price}`;
+
+    cartList.appendChild(item);
+
+    document.getElementById("total")
+    .innerText = total;
+
+    alert(itemName + " added to cart!");
+}
+
+function placeOrder(){
+
+    if(cart.length === 0){
+
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let orderSummary = "";
+
+    cart.forEach(function(item){
+
+        orderSummary +=
+        item.name + " - ₹" +
+        item.price + "\n";
+
+    });
+
+    alert(
+        "Order Placed Successfully!\n\n" +
+        orderSummary +
+        "\nTotal Amount: ₹" +
+        total
+    );
+
+    cart = [];
+    total = 0;
+
+    document.getElementById("cart-items")
+    .innerHTML = "";
+
+    document.getElementById("total")
+    .innerText = "0";
+}
+
+</script>
+<body>
+  <section>
+  
+  <h3>Royal Marwadi Menu</h3>
+<p class="subtitle">Authentic Flavours of Rajasthan</p>
+<div class="divider">✦ ✦ ✦</div>
+
+  <div class="maincontainer">
+
+    <div class="container">
+
+    <div class="card1">
+      <div><img src="food4.jpg.png"></div>
+      <div class="card">
+         <div class="foodname"><h4>The Royal Marwadi Thal</h4></div>
+         <div class="price"><h5>— ₹450</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>A grand platter of authentic Marwadi 
+         dishes, bringing together the rich flavors of Rajasthan.</h6></div>
+        <button class="cart-btn"
+onclick="addToCart('The Royal Marwadi Thali',450)">
+Order Now
+</button>
+    </div>
+    
+    <div class="card2">
+       <div> <img src="food2.png"></div>
+      <div class="card">
+         <div class="foodname"><h4>Gatte ki Sabji</h4></div>
+         <div class="price"><h5> — ₹180</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Soft gram flour 
+         dumplings cooked 
+         in a tangy and mildly spiced yogurt gravy.</h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Gatte ki Sabji',180)">
+Order Now
+</button>
+    </div>
+
+    <div class="card3">
+       <div><img src="food5.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Kadi Pakodi</h4></div>
+         <div class="price"><h5> — ₹280</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Crispy gram flour fritters served in a 
+         smooth, flavorful yogurt curry.</h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Kadi Pakodi',280)">
+Order Now
+</button>
+    </div>
+    
+     <div class="card4 ">
+       <div><img src="food3.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Ker Sangri </h4></div>
+         <div class="price"><h5> — ₹280</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>A traditional Rajasthani preparation
+          of dried berries and beans cooked with simple spices.</h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Ker Sangri',280)">
+Order Now
+</button>
+     </div>
+    
+  </div>
+  
+  <div class="container">
+
+    <div class="card5 ">
+       <div><img src="food1.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Dal Baati Churma</h4></div>
+         <div class="price"><h5> — ₹280</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Baked wheat dumplings served with spiced lentils
+          and sweet crushed wheat.</h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Dal Baati Churma',280)">
+Order Now
+</button>
+    </div>
+
+    <div class="card6">
+       <div><img src="food6.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Jodhpuri Pyaaz Kachori</h4></div>
+         <div class="price"><h5> — ₹80</h5></div>
+      </div>
+       <div class="itemdiscription"><h6>Crispy, golden pastry crust 
+         stuffed with a heavily spiced, aromatic onion filling.</h6></div>
+       <button class="cart-btn"
+onclick="addToCart('Jodhpuri Pyaaz Kachori',80)">
+Order Now
+</button>
+    </div>
+
+    <div class="card7">
+       <div><img src="food7.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Mal pua</h4></div>
+         <div class="price"><h5> — ₹280</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Soft fried pancakes soaked in sugar 
+         syrup and flavored with cardamom.<h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Malpua',280)">
+Order Now
+</button>
+    </div>
+
+     <div class="card8 "> 
+      <div><img src="food8.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Mirchi Bada</h4></div>
+         <div class="price"><h5> — ₹70</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Large green chilies stuffed with spiced potatoes, 
+         coated in gram flour batter and fried until crisp.</h6></div>
+       <button class="cart-btn"
+onclick="addToCart('Mirchi Bada',70)">
+Order Now
+</button>
+    </div>
+   
+  </div>
+
+  <div class="container">
+
+   <div class="card9">
+       <div><img src="food9.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Bajra Roti </h4></div>
+         <div class="price"><h5> — ₹80</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Traditional pearl millet flatbread, soft and wholesome, 
+         best enjoyed with ghee.</h6></div>
+        <button class="cart-btn"onclick="addToCart('Bajra Roti',100)">
+           Order Now</button>
+     </div>
+
+      <div class="card10">
+       <div><img src="food10.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4> Missi Roti</h4></div>
+         <div class="price"><h5> — ₹80</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>A flavorful flatbread made with whole wheat and 
+         gram flour, seasoned with mild spices.</h6></div>
+       <button class="cart-btn"
+onclick="addToCart('Missi Roti',80)">
+Order Now
+</button>
+    </div>
+
+    <div class="card11">
+       <div><img src="food11.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Mohan Thaal</h4></div>
+         <div class="price"><h5> — ₹180</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>Rich gram flour fudge prepared with ghee, sugar, 
+         and cardamom, garnished with nuts.</h6></div>
+       <button class="cart-btn"
+onclick="addToCart('Mohan Thaal',180)">
+Order Now
+</button>
+    </div>
+
+     <div class="card12">
+       <div><img src="food12.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Ghewar</h4></div>
+         <div class="price"><h5> — ₹180</h5></div>
+      </div>
+        <div class="itemdiscription"><h6>A crispy honeycomb-shaped sweet soaked in sugar 
+         syrup and topped with nuts.</h6></div>
+    <button class="cart-btn"
+onclick="addToCart('Ghewar',180)">
+Order Now
+</button>
+    </div>
+  </div>
+
+
+  <div class="container">
+    <div class="card13">
+       <div><img src="food13.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Kalmi Vada</h4></div>
+         <div class="price"><h5> — ₹180</h5></div>
+      </div>  
+        <div class="itemdiscription"><h6>Crunchy lentil fritters made with aromatic 
+         spices and fried to perfection.</h6></div>
+         <button class="cart-btn"
+onclick="addToCart('Kalmi Vada',100)">
+Order Now
+</button>
+      
+    </div>
+
+     <div class="card14">
+       <div><img src="food14.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4> Bikaneri Bhujia</h4></div>
+         <div class="price"><h5> — ₹80</h5></div>
+      </div> 
+       <div class="itemdiscription"><h6>Thin, crispy strands of spiced gram flour, 
+         known for their savory taste and crunch.</h6></div>
+    <button class="cart-btn"
+onclick="addToCart('Bikaneri Bhujia',80)">
+Order Now
+</button>
+    </div>
+
+     <div class="card15">
+       <div><img src="food15.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4>Dal Dhokli</h4></div>
+         <div class="price"><h5> — ₹280</h5></div>
+      </div>
+  <div class="itemdiscription"><h6>Wheat flour dumplings simmered in a
+    mildly spiced lentil curry.</h6></div>
+   <button class="cart-btn"
+onclick="addToCart('Dal Dhokli',280)">
+Order Now
+</button>
+    </div>
+
+    <div class="card16">
+       <div><img src="food16.jpg"></div>
+      <div class="card">
+         <div class="foodname"><h4> Mawa Kachori</h4></div>
+         <div class="price"><h5> — ₹100</h5></div>
+      </div>
+      <div class="itemdiscription"><h6>Flaky pastry filled with sweetened mawa 
+         and dry fruits, dipped in sugar syrup.</h6></div>
+      <button class="cart-btn"
+onclick="addToCart('Mawa Kachori',100)">
+Order Now
+</button>
+    </div>
+      
+
+  </div>
+</section>
+
+
+<div id="cart-section">
+    <h2>Your Order</h2>
+
+    <ul id="cart-items"></ul>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button id="place-order" onclick="placeOrder()">
+        Place Order
+    </button>
+</div> 
+
+
+<footer>
+   
+
+    <h2>MARWAD RASOI</h2>
+    <p class="tagline">Royal Taste of Rajasthan</p>
+    <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 Marwad Rasoi. All Rights Reserved.
+    </p>
+
+</footer>
+</body>
+</html>
+
+
+

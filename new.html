@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marwad Rasoi | Authentic Vegetarian Royal Dining</title>
+    <style>
+        /* CSS STYLING & DESIGN SYSTEM */
+        :root {
+            --primary: #c5a880; /* Royal Gold Accent */
+            --bg-dark: #11141a; /* Moody Darbar Black */
+            --bg-card: #1a1e26; /* Contrast Grey-Blue */
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font-display: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(17, 20, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Section Global Template */
+        section {
+            padding: 6rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        /* Home Page */
+        #home {
+            text-align: center;
+            background: linear-gradient(rgba(17,20,26,0.85), rgba(17,20,26,0.95));
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
+        }
+
+        /* Menu Page - Pure Vegetarian Marwadi Dishes */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text-light);
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .veg-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: #10b981;
+            border: 1px solid #10b981;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        /* Lounge Page */
+        .lounge-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .lounge-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Gallery Page (Utilizing Quirky Royal Interior Vibe) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            background: #222;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        /* Fallback styled CSS placeholders mirroring specific BBRR interior assets */
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.1);
+            transition: filter 0.3s, transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Reservation Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* About Us Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Contact Page Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* INTEGRATED AI FEATURES ARCHITECTURE */
+        /* AI Live Companion Bar */
+        .ai-engine-bar {
+            background: rgba(197, 168, 128, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+            font-style: italic;
+            display: none;
+        }
+
+        /* AI Chat Widget Dock */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ai-chat-header {
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 1rem;
+            font-weight: bold;
+            font-family: var(--font-display);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-body {
+            height: 250px;
+            padding: 1rem;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .chat-msg {
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            max-width: 85%;
+        }
+
+        .chat-msg.ai {
+            background: rgba(255,255,255,0.05);
+            align-self: flex-start;
+        }
+
+        .chat-msg.user {
+            background: var(--primary);
+            color: var(--bg-dark);
+            align-self: flex-end;
+        }
+
+        .ai-chat-footer {
+            display: flex;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ai-chat-footer input {
+            flex: 1;
+            padding: 0.8rem;
+            background: transparent;
+            border: none;
+            color: #fff;
+            outline: none;
+        }
+
+        .ai-chat-footer button {
+            background: transparent;
+            color: var(--primary);
+            border: none;
+            padding: 0 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Marwad Rasoi</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#lounge">Lounge</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>A Royal <span>Vegetarian</span> Legacy</h1>
+            <p>Indulge in time-honored Marwadi traditions served inside a contemporary darbar hall ecosystem inspired by modern structural aesthetics.</p>
+            <a href="#reservation" class="btn">Reserve a Royal Table</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">The Royal Kitchens</h2>
+        <p class="section-subtitle">100% Authentic Vegetarian Marwadi Masterpieces</p>
+        
+        <div class="ai-engine-bar" id="aiEngineBar">
+            <strong>AI Pairing Engine:</strong> <span id="aiEngineText">Click on any delicacy below to activate the Smart Suggestion Engine.</span>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="triggerAiEngine('Dal Baati Churma')">
+                <div class="menu-header">
+                    <h3 class="menu-title">Dal Baati Churma</h3>
+                    <span class="menu-price">₹450</span>
+                </div>
+                <p class="menu-desc">Golden baked flour globes dunked in pure desi ghee, served alongside spicy mixed lentils and sweet almond churma crumble.</p>
+                <span class="veg-tag">Pure Veg</span>
+            </div>
+            <div class="menu-card" onclick="triggerAiEngine('Ker Sangri Cholia')">
+                <div class="menu-header">
+                    <h3 class="menu-title">Ker Sangri Cholia</h3>
+                    <span class="menu-price">₹390</span>
+                </div>
+                <p class="menu-desc">Traditional desert berries and wild beans simmered with unique regional spices, sour yogurt, and mustard oil.</p>
+                <span class="veg-tag">Pure Veg</span>
+            </div>
+            <div class="menu-card" onclick="triggerAiEngine('Gatte Ki Sabzi')">
+                <div class="menu-header">
+                    <h3 class="menu-title">Shahi Gatte Ki Sabzi</h3>
+                    <span class="menu-price">₹360</span>
+                </div>
+                <p class="menu-desc">Gram flour dumplings explicitly cooked inside a rich, tangy spiced curd-based gravy garnished with saffron threads.</p>
+                <span class="veg-tag">Pure Veg</span>
+            </div>
+            <div class="menu-card" onclick="triggerAiEngine('Bajra Roti')">
+                <div class="menu-header">
+                    <h3 class="menu-title">Bajra Roti with Jaggery</h3>
+                    <span class="menu-price">₹120</span>
+                </div>
+                <p class="menu-desc">Hand-patted pearl millet flatbread cooked over open clay flames, heavily smeared with white butter.</p>
+                <span class="veg-tag">Pure Veg</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="lounge">
+        <h2 class="section-title">The Mewar Lounge</h2>
+        <p class="section-subtitle">Where Regal Architecture Meets High-Octane Cocktails</p>
+        <div class="lounge-wrapper">
+            <div class="lounge-text">
+                <p>Step away from the dining space and plunge directly into our curated high-ceiling lounge. Blending historical design systems with high energy mixology options, it’s a space crafted uniquely for late-night gatherings.</p>
+                <p>Enjoy hand-crafted botanical mocktails infused with smoke, rose petals, cardamoms, and saffron syrups designed specifically to balance your spicy savory bites.</p>
+                <a href="#reservation" class="btn">Explore Lounge Seating</a>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Mewar Lounge Interior">
+                <div class="gallery-caption">Emerald Lounge Setting</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Architectural Canvas</h2>
+        <p class="section-subtitle">Glimpses of our vibrant palace walls & historic design</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" alt="Palace Checkered Floor Concept">
+                <div class="gallery-caption">Monochrome Checkered Palace Floors</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=600&q=80" alt="Royal Blue Wall Texture">
+                <div class="gallery-caption">Royal Rajasthani Hand-drawn Blue Walls</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80" alt="Quirky Portraits Structure">
+                <div class="gallery-caption">Vibrant Quirky Darbar Artifacts</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation">
+        <h2 class="section-title">Secure Your Darbar Feast</h2>
+        <p class="section-subtitle">Instant real-time seat configuration</p>
+        <div class="form-container">
+            <form id="resForm" onsubmit="handleReservation(event)">
+                <div class="form-group">
+                    <label>Your Full Name</label>
+                    <input type="text" required placeholder="Maharaja / Maharani Name">
+                </div>
+                <div class="form-group">
+                    <label>Preferred Zone</label>
+                    <select id="zoneSelect">
+                        <option value="Fine Dining Room">Fine Dining Room (Royal Ambience)</option>
+                        <option value="High Energy Lounge">Mewar Lounge (Vibrant Nightlife Vibe)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Guest Count</label>
+                    <input type="number" min="1" max="20" required value="2">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Our Heritage Story</h2>
+        <p class="section-subtitle">The Roots of Marwad Rasoi</p>
+        <div class="about-content">
+            <div>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Marwad Rasoi was conceptualized as a bold attempt to display historical aristocratic lifestyles alongside 21st-century interior trends. By mirroring custom features like textured cement plasters, raw exposed ceilings, and hand-sketched wall graphics, the layout mimics a playful royal darbar hall environment.</p>
+                <p style="color: var(--text-muted);">Our food system is completely uncompromised. We use pure copper vessels, slow wood fire cooking arrays, and heritage spice blends sourced organically from western Rajasthan deserts.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Traditional Kitchen setup">
+                <div class="gallery-caption">Heritage Copper-ware Kitchen Layout</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Connect with the Royals</h2>
+        <p class="section-subtitle">Locate us or drop an inquiry instantly</p>
+        <div class="contact-grid">
+            <div style="background: var(--bg-card); padding: 2.5rem; border-radius: 8px;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem; font-family: var(--font-display);">Location</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Runwal Greens Complex, Mulund West,<br>Mumbai, Maharashtra - 400080</p>
+                
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-family: var(--font-display);">Hours</h3>
+                <p style="color: var(--text-muted);">Open 24 Hours / 7 Days a week</p>
+            </div>
+            <div>
+                <form onsubmit="alert('Thank you for reaching out to Marwad Rasoi. Our representative will contact you soon!'); event.preventDefault();">
+                    <div class="form-group"><input type="email" placeholder="Your Email Address" required></div>
+                    <div class="form-group"><textarea rows="4" placeholder="Your Message or Special Request" required></textarea></div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="ai-chat-widget">
+        <div class="ai-chat-header">
+            <span>👑 Rasoi AI Assistant</span>
+            <span style="font-size: 0.75rem; background: rgba(0,0,0,0.2); padding: 0.2rem 0.5rem; border-radius: 20px;">Veg Mode</span>
+        </div>
+        <div class="ai-chat-body" id="chatBody">
+            <div class="chat-msg ai">Khammaghani! I am your AI Royal Host. Looking for recommendations? Tell me what flavor profile or texture profile you feel like experiencing right now!</div>
+        </div>
+        <div class="ai-chat-footer">
+            <input type="text" id="chatInput" placeholder="Try saying 'spicy gravy' or 'sweet dishes'..." onkeydown="if(event.key === 'Enter') handleChatInput()">
+            <button onclick="handleChatInput()">Ask</button>
+        </div>
+    </div>
+
+    <script>
+        // Active Navigation Tracker
+        const links = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+            links.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+        // AI SMART RECOMMENDATION ENGINE (Menu Interaction)
+        function triggerAiEngine(dishName) {
+            const bar = document.getElementById('aiEngineBar');
+            const text = document.getElementById('aiEngineText');
+            bar.style.display = 'block';
+            
+            let suggestion = "";
+            if(dishName === 'Dal Baati Churma') {
+                suggestion = "Dal Baati Churma is perfectly complemented by our chilled Smoked Buttermilk and a side slice of lemon-marinated green chilies.";
+            } else if(dishName === 'Ker Sangri Cholia') {
+                suggestion = "Ker Sangri's intense desert tanginess syncs brilliantly with hot, buttered Bajra Roti and fresh cold sweet jaggery lumps.";
+            } else if(dishName === 'Gatte Ki Sabzi') {
+                suggestion = "Shahi Gatte Gravy is heavy with curd bases; pair it perfectly with hot Missi Rotis or steamed cumin rice grains.";
+            } else {
+                suggestion = "Best paired alongside a steaming rich bowl of Shahi Gatte Ki Sabzi for an optimal western-desert profile.";
+            }
+            text.innerText = suggestion;
+        }
+
+        // CONVERSATIONAL AI ASSISTANT WIDGET LOGIC
+        function handleChatInput() {
+            const input = document.getElementById('chatInput');
+            const chatBody = document.getElementById('chatBody');
+            const userText = input.value.trim();
+            if(!userText) return;
+
+            // Render User Text Bubble
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.innerText = userText;
+            chatBody.appendChild(userMsg);
+            input.value = '';
+
+            // Simulated AI NLP Processing logic
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-msg ai';
+                
+                const lowerText = userText.toLowerCase();
+                if(lowerText.includes('spicy') || lowerText.includes('gravy')) {
+                    aiMsg.innerText = "Based on your preference for bold flavors, our AI recommends ordering the Shahi Gatte Ki Sabzi paired with Bajra Roti.";
+                } else if(lowerText.includes('sweet') || lowerText.includes('dessert')) {
+                    aiMsg.innerText = "For a royal sweet tooth, nothing beats our Almond Churma crumble inside the Dal Baati combo platter.";
+                } else if(lowerText.includes('mild') || lowerText.includes('light')) {
+                    aiMsg.innerText = "Try the organic Ker Sangri. It's flavor-rich with desert berries but structurally lighter than dairy heavy gravies.";
+                } else {
+                    aiMsg.innerText = "Excellent query! At Marwad Rasoi, all assets are 100% vegetarian. I highly recommend starting your journey with the legendary Dal Baati Churma!";
+                }
+                
+                chatBody.appendChild(aiMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 600);
+        }
+
+        // SMART FORM CHECKOUT
+        function handleReservation(e) {
+            e.preventDefault();
+            const zone = document.getElementById('zoneSelect').value;
+            alert(`AI-Reservation Confirmed!\nYour dynamic table assignment has been generated for the [${zone}]. We look forward to hosting you at Marwad Rasoi.`);
+        }
+    </script>
+</body>
+</html>
